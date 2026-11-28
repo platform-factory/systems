@@ -31,8 +31,8 @@ subfolders, so `tenants/` stays flat, and the check below refuses a subfolder
 (ADR-0017 §3). A file anywhere else, such as `docs/`, is not a tenant. The
 same was true in M2, under the old engine, and it let the second tenant be
 prepared in `docs/` and then moved into `tenants/`: the C-05 PR was a
-**rename and nothing else**, one file changed. `retired.yaml` is read too, as a value file for every tenant (see
-*Retiring the name*).
+**rename and nothing else**, one file changed. `retired.yaml` is read too, as a
+value file for every tenant (see *Retiring the name*).
 
 ## What a System is
 
@@ -189,7 +189,7 @@ went from merge to `System` Ready in **4m08s**, most of it Argo CD's roughly
 three-minute repository poll, and a placeholder pod ran about five minutes
 after the merge. Under Config Connector, on 2026-10-19, a third tenant,
 `svc-onboard` (since removed, and its name retired), went from merge to a
-Ready pod in **1m49s to 1m54s**: one sample of a stock nginx, about 35
+running workload in **1m49s to 1m54s**: one sample of a stock nginx, about 35
 seconds of it Argo CD noticing the merge. The data and grades are in the
 concept repository's M2 and M2b build logs.
 
