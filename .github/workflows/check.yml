@@ -4,9 +4,9 @@
 # and retired.yaml, and on a pull request also checks that every tenant file
 # the PR removes or renames has its name added to retired.yaml.
 #
-# Advisory: no repo in this org requires a passing check yet (ADR-0018 §7),
-# so a red result shows a mistake; it does not block the merge. What each rule
-# checks, and why, is at the top of scripts/check_tenants.py.
+# Advisory: this repo's ruleset requires a pull request but not a passing
+# check, so a red result shows a mistake; it does not block the merge. What
+# each rule checks, and why, is at the top of scripts/check_tenants.py.
 name: check
 
 on:
