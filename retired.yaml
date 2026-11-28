@@ -13,8 +13,8 @@
 # - A name comes off only after a person has deleted the last durable
 #   resource carrying it (ADR-0015 §5's runbook). The check does not police
 #   that step.
-# - Once the M2b engine is live, platform-config's charts/system reads this
-#   file and refuses to render a System whose name is on it.
+# - platform-config's charts/system reads this file too, as a value file for
+#   every tenant, and refuses to render a System whose name is on it.
 #
 # One name per line, with the date and PR in a comment, for example:
 #   - old-service   # retired 2026-10-01, PR #20

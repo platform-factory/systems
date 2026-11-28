@@ -49,10 +49,10 @@ import sys
 
 import yaml
 
-# Copied from the System XRD in platform-config
-# (crossplane/compositions/system/xrd.yaml), which is the rule the API server
-# applies today. A System's name becomes a GCP service account ID, which
-# allows 6-30 characters of exactly this shape.
+# The same rule as the name pattern in platform-config's charts/system
+# values.schema.json (carried over from the System XRD, ADR-0017 §6). A
+# System's name becomes a GCP service account ID, which allows 6-30 characters
+# of exactly this shape.
 NAME_PATTERN = re.compile(r"^[a-z][a-z0-9-]{4,28}[a-z0-9]$")
 # A team name is both a Google Group local part and a Kubernetes label value.
 TEAM_PATTERN = re.compile(r"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$")
