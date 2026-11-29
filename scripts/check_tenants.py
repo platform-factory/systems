@@ -121,8 +121,7 @@ def check_repo(repo, base=None):
 def check_tenant_file(path, where):
     """Check one file in tenants/."""
     try:
-        # Count every document, empty ones included: a leading empty document
-        # would hand Argo CD's file generator an empty map, not the tenant.
+        # Count every document, empty ones included (systems#18).
         documents = list(yaml.safe_load_all(path.read_text()))
     except yaml.YAMLError as error:
         return [("one-document", f"{where}: does not parse as YAML: {error}")]
