@@ -308,8 +308,9 @@ System whose name is on the list.
 and every push to `main`. It checks that:
 
 - `tenants/` holds only `*.yaml` files, and no subfolders;
-- each file is one `System`, with exactly `apiVersion`, `kind`, `metadata`
-  and `spec` at the top, and a file name equal to `metadata.name`;
+- each file is one YAML document, with no empty document before or after it,
+  holding one `System` with exactly `apiVersion`, `kind`, `metadata` and
+  `spec` at the top, and a file name equal to `metadata.name`;
 - the name and the five fields follow the System's rules: the same name
   pattern and the same allowed values as `charts/system`'s schema;
 - `retired.yaml` is well formed and names no System that still has a file;
