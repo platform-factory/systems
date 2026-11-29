@@ -11,10 +11,12 @@ shape is checked here, on every pull request, together with two rules the API
 server never knew: one file per System, named after it, and the retired-name
 list (ADR-0017 §9, ADR-0019 §3).
 
-This check is advisory. No repo in the org requires a passing check yet
-(ADR-0018 §7), so a red result makes a mistake visible; it does not block the
-merge. Reserved and colliding System names (ADR-0017 §6) are deliberately
-not checked here. That list lives once, in charts/system's schema.
+This check is advisory: this repo's ruleset requires a pull request but no
+passing check, so a red result makes a mistake visible; it does not block the
+merge. (edge-config's ruleset, by contrast, requires its `route files` check,
+and svc-hello's requires `go-test`.) Reserved and colliding System names
+(ADR-0017 §6) are deliberately not checked here. That list lives once, in
+charts/system's schema.
 
 The rules, each with the id it reports
 --------------------------------------
