@@ -19,7 +19,8 @@ not checked here. That list lives once, in charts/system's schema.
 The rules, each with the id it reports
 --------------------------------------
   [flat]                tenants/ holds only *.yaml files, and no subfolders.
-  [one-document]        each tenant file is exactly one YAML mapping.
+  [one-document]        each tenant file is exactly one YAML document, a
+                        mapping, with no empty document before or after it.
   [top-level-keys]      its top-level keys are exactly apiVersion, kind,
                         metadata and spec.
   [kind]                apiVersion and kind are the System's.
@@ -120,7 +121,9 @@ def check_repo(repo, base=None):
 def check_tenant_file(path, where):
     """Check one file in tenants/."""
     try:
-        documents = [d for d in yaml.safe_load_all(path.read_text()) if d is not None]
+        # Count every document, empty ones included: a leading empty document
+        # would hand Argo CD's file generator an empty map, not the tenant.
+        documents = list(yaml.safe_load_all(path.read_text()))
     except yaml.YAMLError as error:
         return [("one-document", f"{where}: does not parse as YAML: {error}")]
     if len(documents) != 1 or not isinstance(documents[0], dict):
@@ -142,7 +145,7 @@ def check_tenant_file(path, where):
         problems.append(("metadata", f"{where}: metadata must hold a name and nothing else"))
     else:
         name = metadata["name"]
-        if not isinstance(name, str) or not NAME_PATTERN.match(name):
+        if not isinstance(name, str) or not NAME_PATTERN.fullmatch(name):
             problems.append((
                 "name-pattern",
                 f"{where}: name {name!r} must be 6-30 characters, start with a lowercase letter, "
@@ -172,9 +175,9 @@ def check_spec(spec, where):
             problems.append(("spec", f"{where}: spec.owner must hold exactly team and repo"))
         else:
             team, repo = owner["team"], owner["repo"]
-            if not (isinstance(team, str) and 2 <= len(team) <= 63 and TEAM_PATTERN.match(team)):
+            if not (isinstance(team, str) and 2 <= len(team) <= 63 and TEAM_PATTERN.fullmatch(team)):
                 problems.append(("spec", f"{where}: spec.owner.team {team!r} must be 2-63 lowercase letters, digits and dashes"))
-            if not (isinstance(repo, str) and len(repo) <= 128 and REPO_PATTERN.match(repo)):
+            if not (isinstance(repo, str) and len(repo) <= 128 and REPO_PATTERN.fullmatch(repo)):
                 problems.append(("spec", f"{where}: spec.owner.repo {repo!r} must be org/name"))
 
     for key, allowed in ENUMS.items():
@@ -196,7 +199,7 @@ def read_retired(path):
 
     names, problems = set(), []
     for entry in document["retired"]:
-        if not isinstance(entry, str) or not NAME_PATTERN.match(entry):
+        if not isinstance(entry, str) or not NAME_PATTERN.fullmatch(entry):
             problems.append(("retired-format", f"retired.yaml: {entry!r} is not a valid System name"))
         elif entry in names:
             problems.append(("retired-format", f"retired.yaml: {entry} is listed twice"))
