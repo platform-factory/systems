@@ -460,8 +460,4 @@ repository's build logs:
 - **M3 (2026-11-03):** C-24, a team move that leaves another System's
   database grants in place, HELD.
 
-M4, an agent experiment on `svc-hello`, is pre-registered and built, and its
-agent run has not started. Its change class is a Go-module bump in
-`svc-hello`'s `go.mod` and `go.sum`, so it does not touch this repo.
-
 The one prerequisite still manual and outside this repo is the Google Groups.
