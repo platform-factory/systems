@@ -58,7 +58,7 @@ spec:
   # database needs a critical System.
   tier: standard
   # Security tier: internal means ordinary company-internal data. The
-  # restricted tier is reserved for tighter policy in a later milestone.
+  # restricted tier is reserved for tighter policy that no milestone builds.
   securityTier: internal
   # Quota class, not CPU numbers. charts/system maps S/M/L to a
   # ResourceQuota. Keeping it a class is what lets a future recipe map a
