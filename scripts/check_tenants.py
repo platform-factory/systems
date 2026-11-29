@@ -3,9 +3,9 @@
 
 Why it exists
 -------------
-Every file under tenants/ becomes a tenant. Today the API server checks each
-one against the System XRD when Argo CD applies it. From M2b's engine swap it
-will not: a tenant file stops being a Kubernetes object and becomes values
+Every file under tenants/ becomes a tenant. Until M2b's engine swap the API
+server checked each one against the System XRD when Argo CD applied it.
+Since then a tenant file is not applied as a Kubernetes object: it is values
 that platform-config's charts/system renders (ADR-0017 §3). So the file's
 shape is checked here, on every pull request, together with two rules the API
 server never knew: one file per System, named after it, and the retired-name
