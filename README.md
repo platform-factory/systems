@@ -1,14 +1,15 @@
 # systems
 
-One YAML file per tenant. Each file declares a `System` — the unit of
-ownership in the Platform Factory pattern — and merging it is the entire
-onboarding process. Every change reaches `main` through a pull request, and
-`CODEOWNERS` asks the platform team (`@platform-factory/platform`) to review
-it. The repository's ruleset requires the pull request; it does not require
-an approval or a passing check.
+> **Earlier single-cluster registry.** This repository assigns one namespace to each System. For the management pilot, register domains and workloads in [platform-domains](https://github.com/platform-factory/platform-domains). Each domain has its own namespace per environment. Keep the two registration paths separate.
+
+Register a service by adding one YAML file to [tenants/](tenants/). First, [prepare the team’s Google Group and service repository](#onboarding-a-tenant). The platform reads the file to create a namespace, assign access and configure deployment.
+
+The same file helps during an incident. In a [restart test](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/m3-approval-boundary.md#c-12--the-spine-joins-an-alert-to-a-team-and-a-repo), an operator followed the namespace label to [svc-hello.yaml](tenants/svc-hello.yaml) and found the owning team and source repository.
+
+[CODEOWNERS](.github/CODEOWNERS) lists the platform team. GitHub requires a pull request to change `main`. Neither approval nor a passing check is mandatory.
 
 ```
-tenants/                  the live tenants — one file each, read by Argo CD
+tenants/                  configured tenants — one file each, read by Argo CD
 ├── svc-hello.yaml        the first tenant; owned by payments (C-06 and C-27
 │                         each moved it to checkout and back)
 └── svc-ledger.yaml       the second tenant, onboarded as the C-05 test;
@@ -21,7 +22,7 @@ tests/check-fixtures/     inputs the check must refuse, and two it must pass
 
 Claim numbers such as C-05, grade words such as HELD, and milestone names
 such as M2b are defined in the concept repository's
-[glossary](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/GLOSSARY.md).
+[glossary](https://github.com/platform-factory/platform-factory/blob/main/docs/GLOSSARY.md).
 
 Only a file that matches `tenants/*.yaml` becomes a tenant. The `systems`
 ApplicationSet in `platform-config` (`apps/systems.yaml`, sync wave 4 of the
@@ -74,10 +75,10 @@ speaks intent; the chart holds the mechanism.
 Until M2b the engine was Crossplane, and each file was applied as a `System`
 object that a Composition turned into resources. M2b replaced that with
 Config Connector and platform-rendered Helm charts
-([ADR-0017](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/adr/0017-config-connector-engine-platform-rendered-forms.md)),
+([ADR-0017](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0017-config-connector-engine-platform-rendered-forms.md)),
 and the tenant files' keys and values did not change for the switch
 (ADR-0017 §3; C-26 in the
-[M2b build log](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m2b-engine-swap.md)).
+[M2b build log](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/m2b-engine-swap.md)).
 So each file still starts with `apiVersion` and `kind`, and the schema
 requires both, with fixed values. This README as it read under Crossplane is
 in git history, at commit `966e87c` (2026-09-27).
@@ -426,19 +427,9 @@ parent group (Workspace Admin Help, "Add a group to another group"). So:
   group appeared in seconds; after the membership was removed it lingered for
   a while (the design seed's M2 build log has the measurement).
 
-## Part of the Platform Factory
+## About Platform Factory
 
-This repo is part of the reference implementation of the **Platform Factory**
-pattern, one of 14 repositories in the `platform-factory` GitHub organization.
-The design seed — pattern docs, ADRs, and the build plan — lives at [https://github.com/platform-factory/platform-factory-concept](https://github.com/platform-factory/platform-factory-concept).
-
-Platform Factory was designed and written by **Ronak Patel**
-([thecloudgeek LLC](https://github.com/thecloudgeek)). Licensed Apache-2.0 —
-the attribution to keep is in [NOTICE](NOTICE), and
-[CITATION.cff](CITATION.cff) says how to cite it.
-
-This repo was built in **M2**, and since **M2b** its files have been read by
-the Config Connector engine through `charts/system`.
+[Platform Factory](https://github.com/platform-factory/platform-factory) · [How it was built](https://github.com/platform-factory/platform-factory/blob/main/docs/archive/README.md#how-this-was-built) · [Apache 2.0](LICENSE) · [Attribution](NOTICE) · [Citation](CITATION.cff)
 
 ## Status
 
